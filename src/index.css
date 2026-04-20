@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-text-primary antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  /* Select styling overrides to remove default browser highlights */
+  ::selection {
+    @apply bg-accent-blue/30 text-white;
+  }
+}
+
+@layer components {
+
+  /* Reusable Buttons */
+  .btn-primary {
+    @apply bg-accent-blue text-white px-5 py-2.5 rounded-lg font-semibold transition-all duration-200 hover:bg-accent-blueHover hover:shadow-glow-blue active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-surface text-text-primary border border-border px-5 py-2.5 rounded-lg font-semibold transition-all duration-200 hover:bg-surfaceHover active:scale-95;
+  }
+
+  /* Core Card Layout */
+  .card {
+    @apply bg-surface border border-border rounded-xl p-6 transition-all duration-300;
+  }
+
+  /* Link active highlights */
+  .nav-link {
+    @apply px-4 py-2.5 rounded-lg text-sm font-medium transition-colors hover:text-white hover:bg-surfaceHover text-text-secondary;
+  }
+
+  .nav-link-active {
+    @apply text-accent-blue bg-accent-blueLight font-semibold shadow-sm;
+  }
+}
